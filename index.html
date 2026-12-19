@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>RIPPL — Cinema</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+</head>
+<body class="theme-glass">
+
+  <!-- TOP EDGE-TO-EDGE FLOATING HEADER (Exact Match to Reference Mockup) -->
+  <header id="top-bar" class="top-bar">
+    <button id="brand-home-btn" class="brand-btn focusable" title="Rippl Home">
+      <span class="brand-circle">
+        <svg viewBox="0 0 24 24" class="svg-fill sm"><polygon points="8,5 19,12 8,19"/></svg>
+      </span>
+      <span class="brand-wordmark">RIPPL</span>
+    </button>
+
+    <!-- Sleek Frosted Glass Top-Right Action Capsule [ Search | Bell • | (H) v ] -->
+    <div class="top-capsule-wrap">
+      <div class="top-capsule">
+        <button id="btn-open-search" class="capsule-icon-btn focusable" title="Search & Explore">
+          <svg viewBox="0 0 24 24" class="svg-stroke"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"/></svg>
+        </button>
+
+        <button id="btn-open-watchlist" class="capsule-icon-btn focusable" title="Watchlist & Updates">
+          <svg viewBox="0 0 24 24" class="svg-stroke"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="bell-dot" class="bell-dot"></span>
+        </button>
+
+        <span class="capsule-divider"></span>
+
+        <button id="btn-profile-menu" class="capsule-profile-btn focusable" title="Menu & Settings">
+          <span class="avatar-circle">H</span>
+          <svg viewBox="0 0 24 24" class="svg-stroke xs"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Profile Glass Dropdown Menu -->
+      <div id="profile-dropdown" class="profile-dropdown hidden">
+        <div class="dropdown-status-row">
+          <span id="worker-dot" class="status-dot"></span>
+          <span id="worker-status-text">Backend: Not Connected</span>
+        </div>
+        <button id="menu-home" class="dropdown-item focusable">Home</button>
+        <button id="menu-explore" class="dropdown-item focusable">Explore &amp; Genres</button>
+        <button id="menu-watchlist" class="dropdown-item focusable">My Watchlist</button>
+        <button id="menu-surprise" class="dropdown-item focusable">Surprise Me</button>
+        <div class="dropdown-sep"></div>
+        <button id="menu-settings" class="dropdown-item accent focusable">Backend &amp; Repo Settings</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main id="app-main" class="app-main">
+    <!-- VIEW 1: HOME (Edge-to-Edge 74vh Centered Hero + Clean Poster Rails) -->
+    <section id="view-home" class="view active">
+      <div id="hero-section" class="hero-section">
+        <img id="hero-img" class="hero-img" alt="" />
+        <div class="hero-top-vignette"></div>
+        <div class="hero-bottom-bleed"></div>
+
+        <div class="hero-content">
+          <div id="hero-meta" class="hero-meta">Featured • Cinema</div>
+          <h1 id="hero-title" class="hero-title">Loading Rippl...</h1>
+          <p id="hero-desc" class="hero-desc"></p>
+
+          <div class="hero-actions">
+            <button id="hero-play-btn" class="hero-pill primary focusable">
+              <svg viewBox="0 0 24 24" class="svg-fill xs"><polygon points="7,5 19,12 7,19"/></svg>
+              <span>Play</span>
+            </button>
+            <button id="hero-watchlater-btn" class="hero-pill secondary focusable">
+              <svg viewBox="0 0 24 24" class="svg-stroke xs"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+              <span id="hero-watchlater-label">Watch Later</span>
+            </button>
+          </div>
+
+          <div id="hero-dots" class="hero-dots"></div>
+        </div>
+      </div>
+
+      <!-- Setup Notice Banner (Auto-hides once Worker is connected) -->
+      <div id="setup-banner" class="setup-banner hidden">
+        <div class="setup-banner-text">
+          <strong>Connect Your Free Cloudflare Worker</strong>
+          <span>Enable zero-ad 4K direct streams (4KHDHub, VegaMovies, MoviesDrive, BollyFlix, WebStreamr) &amp; bypass Jio/Airtel TMDB blocks.</span>
+        </div>
+        <button id="btn-banner-setup" class="pill-btn accent focusable">Open Settings</button>
+      </div>
+
+      <!-- Dynamic Horizontal Shelves -->
+      <div id="home-shelves" class="shelves-wrap"></div>
+    </section>
+
+    <!-- VIEW 2: EXPLORE & SEARCH -->
+    <section id="view-explore" class="view">
+      <div class="page-container">
+        <div class="page-head-row">
+          <div>
+            <h2 class="page-title">Explore</h2>
+            <div class="page-sub">Search Movies, Web Series, Bollywood, South Dubbed &amp; Anime</div>
+          </div>
+          <button id="btn-explore-back" class="pill-btn focusable">← Home</button>
+        </div>
+
+        <div class="search-glass-box">
+          <svg viewBox="0 0 24 24" class="svg-stroke sm muted"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"/></svg>
+          <input id="search-input" class="search-input focusable" type="text" placeholder="Search movies, series, anime, Hindi dubbed..." autocomplete="off" />
+          <button id="search-clear" class="clear-btn hidden" title="Clear">×</button>
+        </div>
+
+        <div id="explore-chips" class="chips-row">
+          <button class="chip-pill active focusable" data-filter="all">Trending</button>
+          <button class="chip-pill focusable" data-filter="movie">Movies</button>
+          <button class="chip-pill focusable" data-filter="tv">Series</button>
+          <button class="chip-pill focusable" data-filter="hindi">Bollywood / Hindi</button>
+          <button class="chip-pill focusable" data-filter="south">South Indian</button>
+          <button class="chip-pill focusable" data-filter="anime">Anime</button>
+          <button class="chip-pill focusable" data-filter="action">Action</button>
+          <button class="chip-pill focusable" data-filter="scifi">Sci-Fi</button>
+        </div>
+
+        <div id="explore-status" class="status-line"></div>
+        <div id="explore-grid" class="poster-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: WATCHLIST -->
+    <section id="view-watchlist" class="view">
+      <div class="page-container">
+        <div class="page-head-row">
+          <div>
+            <h2 class="page-title">Watch Later</h2>
+            <div id="watchlist-count" class="page-sub">0 saved titles</div>
+          </div>
+          <button id="btn-watchlist-back" class="pill-btn focusable">← Home</button>
+        </div>
+
+        <div id="watchlist-empty" class="empty-card hidden">
+          <div class="empty-title">No Saved Titles Yet</div>
+          <div class="empty-sub">Click <strong>Watch Later</strong> on any movie, series, or anime to save it here.</div>
+        </div>
+        <div id="watchlist-grid" class="poster-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SETTINGS & REPO SOURCES -->
+    <section id="view-settings" class="view">
+      <div class="page-container settings-container">
+        <div class="page-head-row">
+          <div>
+            <h2 class="page-title">Settings &amp; Sources</h2>
+            <div class="page-sub">Rippl Web v2 • Ported CSX / Phisher98 / CNCVerse / Desi Engine</div>
+          </div>
+          <button id="btn-settings-back" class="pill-btn focusable">← Home</button>
+        </div>
+
+        <!-- Cloudflare Worker URL -->
+        <div class="settings-card">
+          <div class="card-title">Cloudflare Worker Backend URL (100% Free)</div>
+          <div class="card-sub">Paste your deployed <code>worker.js</code> URL for JS-ported 4KHDHub / VegaMovies / MoviesDrive / BollyFlix + WebStreamr + TMDB ISP Bypass.</div>
+          <input id="input-worker-url" class="text-input focusable" type="url" placeholder="https://rippl-backend.yourname.workers.dev" />
+          <div class="settings-btn-row">
+            <button id="btn-save-worker" class="pill-btn accent focusable">Save &amp; Test Worker</button>
+            <button id="btn-clear-worker" class="pill-btn focusable">Clear</button>
+          </div>
+          <div id="worker-test-result" class="test-result"></div>
+        </div>
+
+        <!-- Visual Style Toggle -->
+        <div class="settings-card">
+          <div class="card-title">App Visual Style</div>
+          <div id="visual-style-desc" class="card-sub">Light transparent glassmorphism active</div>
+          <div class="segmented-box">
+            <button id="btn-style-amoled" class="seg-btn focusable">Default AMOLED</button>
+            <button id="btn-style-glass" class="seg-btn active focusable">Light Glass</button>
+          </div>
+        </div>
+
+        <!-- Ported Repo Sources Overview (User's 6 Repos Mapped to JS Engine) -->
+        <div class="settings-card">
+          <div class="card-title">Active Web-Ported Sources (From Your 6 Repos)</div>
+          <div class="card-sub">Web browsers cannot run Android <code>.cs3</code> binaries directly, so the top providers from your 6 repos are ported in pure JavaScript inside <code>worker.js</code> with auto-updating <code>domains.json</code>.</div>
+          <div id="repo-badges-list" class="repo-list">
+            <div class="repo-row"><span class="repo-name">Phisher98 + CSX</span><span class="repo-tag ok">4KHDHub • VegaMovies • MoviesDrive</span></div>
+            <div class="repo-row"><span class="repo-name">Desi + CNCVerse</span><span class="repo-tag ok">BollyFlix • Hindi / South Dual Audio</span></div>
+            <div class="repo-row"><span class="repo-name">Direct-HTTP Multi-Engine</span><span class="repo-tag ok">WebStreamr • NuvioStreams • PixelDrain</span></div>
+            <div class="repo-row"><span class="repo-name">Backup Web Mirrors</span><span class="repo-tag">VidLink Pro • VidSrc.cc • VidFast</span></div>
+          </div>
+        </div>
+
+        <!-- Extra Stremio HTTP Addons -->
+        <div class="settings-card">
+          <div class="card-title">Extra Direct-HTTP Addons (Optional)</div>
+          <div class="card-sub">Comma-separated Stremio-compatible HTTP addon URLs.</div>
+          <input id="input-custom-addons" class="text-input focusable" type="text" placeholder="https://example-addon.workers.dev" />
+          <div class="settings-btn-row">
+            <button id="btn-save-addons" class="pill-btn focusable">Save Addons</button>
+          </div>
+        </div>
+
+        <!-- ISP Poster Proxy Toggle -->
+        <div class="settings-card row-between">
+          <div>
+            <div class="card-title">Proxy Posters via Worker (Jio/Airtel Bypass)</div>
+            <div class="card-sub">Keep ON if TMDB images are blocked on your network.</div>
+          </div>
+          <button id="btn-toggle-img-proxy" class="toggle-pill focusable">ON</button>
+        </div>
+
+        <!-- Local Data -->
+        <div class="settings-card">
+          <div class="card-title">Browser Data</div>
+          <div class="settings-btn-row">
+            <button id="btn-clear-history" class="pill-btn danger focusable">Clear Continue Watching</button>
+            <button id="btn-clear-watchlist" class="pill-btn danger focusable">Clear Watchlist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL OVERLAY -->
+  <div id="detail-overlay" class="overlay hidden">
+    <div class="detail-hero">
+      <img id="detail-backdrop" class="detail-backdrop" alt="" />
+      <div class="detail-scrim"></div>
+      <button id="detail-back-btn" class="glass-circle detail-back focusable" title="Back">
+        <svg viewBox="0 0 24 24" class="svg-stroke"><polyline points="15 6 9 12 15 18"/></svg>
+      </button>
+      <div class="detail-hero-info">
+        <div id="detail-meta" class="detail-meta"></div>
+        <h2 id="detail-title" class="detail-title"></h2>
+        <div class="detail-actions">
+          <button id="detail-play-btn" class="hero-pill primary compact focusable">
+            <svg viewBox="0 0 24 24" class="svg-fill xs"><polygon points="7,5 19,12 7,19"/></svg>
+            <span id="detail-play-label">Play</span>
+          </button>
+          <button id="detail-watchlater-btn" class="hero-pill secondary compact focusable">
+            <svg viewBox="0 0 24 24" class="svg-stroke xs"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+            <span id="detail-watchlater-label">Watch Later</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <p id="detail-overview" class="detail-overview"></p>
+
+      <div id="detail-episodes-section" class="detail-section hidden">
+        <div class="section-head">
+          <div class="section-title-wrap"><span class="accent-bar"></span><h3>Episodes</h3></div>
+          <div id="season-chips" class="chips-row inline"></div>
+        </div>
+        <div id="episodes-list" class="episodes-list"></div>
+      </div>
+
+      <div id="detail-cast-section" class="detail-section hidden">
+        <div class="section-head"><div class="section-title-wrap"><span class="accent-bar"></span><h3>Cast</h3></div></div>
+        <div id="cast-rail" class="cast-rail"></div>
+      </div>
+
+      <div id="detail-recs-section" class="detail-section hidden">
+        <div class="section-head"><div class="section-title-wrap"><span class="accent-bar"></span><h3>More Like This</h3></div></div>
+        <div id="recs-rail" class="poster-rail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CUSTOM RIPPL PLAYER -->
+  <div id="player-overlay" class="player-overlay hidden">
+    <video id="rippl-video" playsinline preload="auto" crossorigin="anonymous"></video>
+    <iframe id="rippl-embed" class="hidden" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe>
+    <div id="night-dimmer-layer" class="night-dimmer-layer"></div>
+
+    <div id="player-buffering" class="player-buffering hidden">
+      <div class="spinner"></div>
+      <span id="player-buffering-text">Extracting streams...</span>
+    </div>
+
+    <div id="player-feedback-pill" class="player-feedback hidden"></div>
+
+    <div id="player-hud" class="player-hud">
+      <div class="p-top-bar">
+        <div class="p-top-left">
+          <button id="p-back" class="p-icon-btn focusable" title="Exit">
+            <svg viewBox="0 0 24 24" class="svg-stroke"><polyline points="15 6 9 12 15 18"/></svg>
+          </button>
+          <div class="p-title-wrap">
+            <div id="p-title" class="p-title">Now Playing</div>
+            <div id="p-sub" class="p-sub">Rippl Direct Player</div>
+          </div>
+        </div>
+
+        <div class="p-top-right">
+          <button id="p-dimmer-btn" class="p-pill-btn focusable">Dimmer</button>
+          <button id="p-sleep-btn" class="p-pill-btn focusable">Sleep</button>
+          <button id="p-servers-btn" class="p-pill-btn violet focusable">Servers (0)</button>
+          <button id="p-subs-btn" class="p-icon-btn focusable" title="Subtitles">
+            <svg viewBox="0 0 24 24" class="svg-stroke"><rect x="3.5" y="6" width="17" height="12" rx="2"/><line x1="7" y1="11" x2="11" y2="11"/><line x1="13.5" y1="11" x2="17" y2="11"/><line x1="7" y1="14.5" x2="13.5" y2="14.5"/></svg>
+          </button>
+          <button id="p-cast-btn" class="p-icon-btn focusable" title="Cast">
+            <svg viewBox="0 0 24 24" class="svg-stroke"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M2 20h.01"/></svg>
+          </button>
+          <button id="p-fullscreen-btn" class="p-icon-btn focusable" title="Fullscreen">
+            <svg viewBox="0 0 24 24" class="svg-stroke"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="p-center-controls" class="p-center-controls">
+        <button id="p-rew" class="p-circle-btn focusable">-10s</button>
+        <button id="p-play" class="p-circle-btn large focusable">
+          <svg id="p-play-icon" viewBox="0 0 24 24" class="svg-fill"><polygon points="7,5 19,12 7,19"/></svg>
+        </button>
+        <button id="p-fwd" class="p-circle-btn focusable">+10s</button>
+      </div>
+
+      <div id="p-bottom-bar" class="p-bottom-bar">
+        <div class="p-seek-row">
+          <span id="p-time-cur" class="p-time">00:00</span>
+          <div id="p-seek-track" class="p-seek-track">
+            <div id="p-seek-fill" class="p-seek-fill"></div>
+            <div id="p-seek-thumb" class="p-seek-thumb"></div>
+          </div>
+          <span id="p-time-dur" class="p-time">00:00</span>
+        </div>
+        <div class="p-actions-row">
+          <div class="p-actions-group">
+            <button id="p-quality-box" class="p-qual-box focusable">HD</button>
+            <button id="p-speed-btn" class="p-mini-pill focusable">1.0x</button>
+            <button id="p-opskip-btn" class="p-mini-pill focusable">+85s</button>
+            <button id="p-aspect-btn" class="p-mini-pill focusable">Fit</button>
+          </div>
+          <div class="p-actions-group">
+            <button id="p-next-btn" class="p-mini-pill focusable">Replay &gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside id="player-drawer" class="player-drawer hidden">
+      <div class="drawer-head">
+        <h3 id="drawer-title" class="drawer-title">Servers &amp; Quality</h3>
+        <button id="drawer-close" class="p-icon-btn focusable">×</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <div id="app-toast" class="app-toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
